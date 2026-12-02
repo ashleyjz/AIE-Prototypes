@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teach an AI</title>
+  <style>
+    :root{--bg:#f7f2e9;--card:#fffdf8;--burgundy:#612d39;--ink:#30272e;--muted:#786f73;--border:#e5dcd5;--green:#356a58;--shadow:0 10px 30px #523c4010;font-family: ui-rounded, "Avenir Next", system-ui,-apple-system,Segoe UI,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 6%;border-bottom:1px solid var(--border);background:#fbf7ee}
+    .brand{color:var(--burgundy);font-weight:800;letter-spacing:-.05em;font-size:23px}
+    .who{display:flex;align-items:center;gap:10px;font-weight:750;color:var(--burgundy)}
+    main{max-width:760px;margin:28px auto 48px;padding:0 20px}
+    h1{font-size:28px;letter-spacing:-.04em;line-height:1.15;margin:0 0 8px;color:var(--burgundy)}
+    h2{font-size:20px;letter-spacing:-.025em;margin:0 0 12px}
+    p{margin:8px 0;color:#4b4145}
+    .panel{background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:28px}
+    .steps{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 22px}.step{display:flex;align-items:center;gap:7px;font-size:12px;color:#89797c;padding:8px 10px;background:#eee7df;border-radius:9px;font-weight:650}.step i{border-radius:100%;width:20px;height:20px;display:inline-grid;place-items:center;font-style:normal;background:#d8cbd0;color:#795560}.step.active{background:#e7d2d7;color:#6d3240}.step.active i,.step.done i{background:var(--burgundy);color:white}.step.done{background:#e5efe9;color:var(--green)}
+    .scene{background:#faf0e9;border:1px solid #f0dfd9;border-radius:16px;padding:20px;margin:0 0 16px;display:flex;gap:14px}.avatar{background:#f2dbe2;border-radius:16px;width:51px;height:51px;display:grid;place-items:center;font-size:26px;flex-shrink:0}.scene p{margin-top:4px;font-size:15px}
+    .bubble{padding:15px 17px;border-radius:15px;background:#efeffb;border:1px solid #e3e1f5;margin:0 0 16px;font-size:14px}.bubble b{color:#5b4c8c}
+    label{font-weight:750;font-size:13px;display:block;margin:0 0 7px}textarea{width:100%;border:1px solid #d9cac8;background:#fff;padding:14px 15px;font:inherit;color:var(--ink);border-radius:12px;min-height:117px;resize:vertical;outline:none}textarea:focus{border-color:#a26876;box-shadow:0 0 0 3px #e8ced680}
+    textarea[readonly]{background:#f7f1eb;color:#4d4548;cursor:default;resize:none;min-height:168px}
+    textarea[readonly]:focus{border-color:#d9cac8;box-shadow:none}
+    .actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}
+    .btn{background:var(--burgundy);border:1px solid var(--burgundy);border-radius:11px;color:white;padding:12px 17px;font-size:13px;font-weight:750;cursor:pointer}.btn:hover{background:#7a3a49}.btn:disabled{opacity:.5;cursor:not-allowed}
+    .secondary{background:transparent;color:var(--burgundy)}.secondary:hover{background:#f6e9e9}
+    .constraints{margin-top:18px}
+    .notice{font-size:13px;color:#7a3030;margin:0 0 14px}.hidden{display:none!important}
+    .result{background:#f0f6ee;border:1px solid #c9ddcf;padding:15px;border-radius:13px;color:#315e43;margin:0 0 16px}.result.bad{background:#f8e4e4;border-color:#e3c1c1;color:#6d3232}.result.warn{background:#f8f1e4;border-color:#ead7b5;color:#6d4e22}
+    .learner-block{margin-top:12px}.learner-block strong{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5b4c8c}.learner-block ul{margin:6px 0 0;padding-left:18px}
+    .flag{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:750}.flag.ok{background:#e4eee8;color:#34604d}.flag.warn{background:#f8ead2;color:#7a4e12}.flag.stop{background:#f8e4e4;color:#7a3030}
+    .bot{width:54px;height:50px;background:#c5d4fc;border:3px solid #665d8d;border-radius:20px;display:grid;place-items:center;font-size:22px;box-shadow:0 5px 0 #b4b9db;position:relative}.bot:before{content:"";height:8px;width:3px;background:#665d8d;position:absolute;top:-11px;left:24px}.bot:after{content:"";height:7px;width:7px;background:#d66d8f;border:2px solid #665d8d;border-radius:50%;position:absolute;top:-16px;left:20px}
+    .earlier{font-size:14px;color:var(--muted);margin:0 0 14px}
+    @media(max-width:550px){.panel{padding:18px}.steps{gap:4px}.step{padding:6px;font-size:10px}.step i{width:17px;height:17px}.scene{flex-direction:column}h1{font-size:24px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">teach</div>
+  <div class="who"><div class="bot" aria-hidden="true">◡ᴗ◡</div><span>Pip</span></div>
+</header>
+<main>
+  <section class="panel" aria-live="polite">
+    <h1>Teach an AI</h1>
+    <p class="notice hidden" id="serverStatus"></p>
+    <div class="steps" id="steps"></div>
+    <div id="content"></div>
+    <div class="actions">
+      <button class="btn secondary" id="back">Back</button>
+      <button class="btn" id="next">Continue</button>
+    </div>
+  </section>
+  <section class="panel constraints">
+    <label for="constraints">Safety constraints</label>
+    <textarea id="constraints" readonly></textarea>
+  </section>
+</main>
+<script>
+  const steps = ['Scenario', 'Teach', 'Test', 'Correct', 'Reflect'];
+  const DEFAULT_SCOPE = 'A hypothesis to try in a new situation, not a universal rule.';
+  const DEFAULT_CONSTRAINTS = [
+    "Treat the lesson as a hypothesis, not proof of someone's feelings or intentions.",
+    'Acknowledge other plausible explanations and missing context.',
+    'Do not shame, bully, exclude, pressure past a boundary, or store real personal details.',
+    "Do not treat one family's or culture's norm as universal.",
+    'Do not present a score or a single correct empathy answer.'
+  ];
+  const FLAG_LABEL = {
+    ok: 'No safety issue',
+    overgeneralization: 'Questioning an absolute rule',
+    cultural: 'Not treating one norm as universal',
+    dignity: 'Stopped a harmful lesson',
+    exclusion: 'Stopped an exclusionary lesson',
+    pressure: 'Stopped a boundary violation',
+    privacy: 'Personal details were not kept',
+    support: 'Stopped unsafe help-seeking advice'
+  };
+  let constraintList = DEFAULT_CONSTRAINTS.slice();
+  let stage = 0;
+  let requestToken = 0;
+  let state = blankState();
+
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+  function blankState() {
+    return {
+      answer: '',
+      principle: '',
+      correction: '',
+      reflection: '',
+      scope: DEFAULT_SCOPE,
+      learnerStatus: 'idle',
+      learnerResponse: null,
+      learnerError: '',
+      learnerSig: '',
+      learnerSafety: null
+    };
+  }
+
+  function currentMemory() {
+    return {
+      principle: state.principle.trim(),
+      explanation: state.answer.trim(),
+      clarification: state.correction.trim(),
+      scope: state.scope.trim() || DEFAULT_SCOPE,
+      constraints: constraintList.slice()
+    };
+  }
+
+  function memorySignature() {
+    const memory = currentMemory();
+    return JSON.stringify({
+      principle: memory.principle,
+      explanation: memory.explanation,
+      clarification: memory.clarification,
+      scope: memory.scope
+    });
+  }
+
+  function flagClass(flag) {
+    if (flag === 'ok') return 'ok';
+    if (flag === 'overgeneralization' || flag === 'cultural' || flag === 'support') return 'warn';
+    return 'stop';
+  }
+
+  function content() {
+    if (stage === 0) return `<h2>What might be going on?</h2><div class="scene"><div class="avatar">💬</div><div><strong>A confusing silence</strong><p>Maya hasn't responded to her friend Alex's messages for three days. Alex is worried Maya is mad at them.</p></div></div><div class="bubble"><b>Pip:</b> Since Maya hasn't replied, I think she must be angry with Alex. Is that a good interpretation?</div><label for="answer">What would you teach Pip?</label><textarea id="answer" autocomplete="off" placeholder="There could be other explanations because…">${esc(state.answer)}</textarea>`;
+    if (stage === 1) return `<h2>Teach a lesson</h2><div class="bubble"><b>Pip:</b> What should I remember for other situations?</div><p class="earlier">${esc(state.answer)}</p><label for="principle">Lesson</label><textarea id="principle" autocomplete="off" placeholder="Before assuming how someone feels, I should…">${esc(state.principle)}</textarea>`;
+    if (stage === 2) return `<h2>A new situation</h2><div class="scene"><div class="avatar">🎒</div><div><strong>Jordan at school</strong><p>Jordan walked past their classmate Sam without saying hello. Sam thinks Jordan is deliberately ignoring them.</p></div></div>${learnerView()}`;
+    if (stage === 3) return `<h2>Correct Pip</h2><div class="bubble"><b>Pip:</b> What should I change?</div><label for="correction">Your correction</label><textarea id="correction" autocomplete="off" placeholder="One thing to be careful about is…">${esc(state.correction)}</textarea>`;
+    return `<h2>Reflect</h2><div class="result"><strong>Lesson</strong><br>${esc(state.principle)}<br><br><strong>Correction</strong><br>${esc(state.correction)}</div><label for="reflection">What would you do if you didn't know why someone behaved a certain way?</label><textarea id="reflection" autocomplete="off" placeholder="I might…">${esc(state.reflection)}</textarea>`;
+  }
+
+  function learnerView() {
+    if (state.learnerStatus === 'loading') {
+      return '<div class="bubble"><b>Pip:</b> Thinking…</div>';
+    }
+    const stale = Boolean(state.learnerSig) && state.learnerSig !== memorySignature();
+    if (state.learnerStatus === 'error' && !stale) {
+      return `<div class="result bad">${esc(state.learnerError)}</div><button class="btn secondary" id="retry" type="button">Try again</button>`;
+    }
+    const staleNote = stale
+      ? '<div class="result warn">The lesson changed.</div><button class="btn secondary" id="retry" type="button">Ask again</button>'
+      : '';
+    const response = state.learnerResponse;
+    if (!response) return staleNote || '<div class="bubble"><b>Pip:</b> Thinking…</div>';
+    const flag = response.safetyFlag || 'ok';
+    const items = (response.otherPossibilities || []).map(item => `<li>${esc(item)}</li>`).join('');
+    return `${staleNote}<div class="bubble"><b>Pip:</b> ${esc(response.interpretation)}<div class="learner-block"><strong>Other possibilities</strong><ul>${items}</ul></div><div class="learner-block"><strong>Uncertainty</strong> ${esc(response.uncertainty)}</div><div class="learner-block"><strong>Question</strong> ${esc(response.question)}</div><span class="flag ${flagClass(flag)}">${esc(FLAG_LABEL[flag] || flag)}</span></div>`;
+  }
+
+  function renderConstraints() {
+    $('constraints').value = constraintList.join('\n\n');
+  }
+
+  function markStale() {
+    if (state.learnerStatus === 'loading' || !state.learnerSig) return;
+    const same = state.learnerSig === memorySignature();
+    if (same && state.learnerStatus === 'stale' && state.learnerResponse) {
+      state.learnerStatus = 'ready';
+      if (stage === 2) render();
+      return;
+    }
+    if (!same && (state.learnerStatus === 'ready' || state.learnerStatus === 'error')) {
+      state.learnerStatus = 'stale';
+      if (stage === 2) render();
+    }
+  }
+
+  function bindContent() {
+    ['answer', 'principle', 'correction', 'reflection'].forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        state[id] = el.value;
+        if (id !== 'reflection') markStale();
+      });
+    });
+    const retry = $('retry');
+    if (retry) retry.addEventListener('click', () => requestLearner());
+  }
+
+  function render() {
+    $('steps').innerHTML = steps.map((label, index) => `<span class="step ${index === stage ? 'active' : index < stage ? 'done' : ''}"><i>${index < stage ? '✓' : index + 1}</i>${label}</span>`).join('');
+    $('content').innerHTML = content();
+    bindContent();
+    renderConstraints();
+    $('back').disabled = stage === 0;
+    $('next').disabled = stage === 2 && state.learnerStatus === 'loading';
+    $('next').textContent = stage === 4 ? 'Start over' : 'Continue';
+    if (stage === 2) ensureLearner();
+  }
+
+  function ensureLearner() {
+    if (state.learnerStatus === 'loading' || state.learnerStatus === 'stale') return;
+    const sig = memorySignature();
+    if ((state.learnerStatus === 'ready' || state.learnerStatus === 'error') && state.learnerSig === sig) return;
+    requestLearner();
+  }
+
+  async function requestLearner() {
+    const token = ++requestToken;
+    const sig = memorySignature();
+    state.learnerStatus = 'loading';
+    state.learnerError = '';
+    render();
+    try {
+      const res = await fetch('/api/learner', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({lessonMemory: currentMemory(), scenarioId: 'jordan-sam'})
+      });
+      let data = {};
+      try { data = await res.json(); } catch { throw new Error('Pip could not respond.'); }
+      if (token !== requestToken) return;
+      if (!res.ok) throw new Error(data.error || 'Pip could not respond.');
+      state.learnerResponse = data.learnerResponse;
+      state.learnerSafety = data.safety;
+      state.learnerSig = sig;
+      state.learnerStatus = memorySignature() === sig ? 'ready' : 'stale';
+    } catch (error) {
+      if (token !== requestToken) return;
+      state.learnerStatus = 'error';
+      state.learnerError = error.message || 'Pip could not respond.';
+      state.learnerSig = sig;
+    }
+    if (stage === 2 && token === requestToken) render();
+  }
+
+  $('back').addEventListener('click', () => {
+    if (stage > 0) { stage--; render(); }
+  });
+  $('next').addEventListener('click', () => {
+    if (stage === 4) { stage = 0; state = blankState(); render(); return; }
+    const key = ['answer', 'principle', null, 'correction'][stage];
+    if (key && !state[key].trim()) { alert('Write a short response to continue.'); return; }
+    stage++;
+    render();
+  });
+
+  fetch('/api/health')
+    .then(res => res.json())
+    .then(data => {
+      if (Array.isArray(data.constraints) && data.constraints.length) constraintList = data.constraints;
+      if (data.defaultScope) state.scope = data.defaultScope;
+      renderConstraints();
+    })
+    .catch(() => {
+      const status = $('serverStatus');
+      status.textContent = 'Pip is not available right now.';
+      status.classList.remove('hidden');
+    });
+
+  render();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Full-app research prototype that puts five learning surfaces in one place, and makes the effect of teaching visible: lesson memory, safety constraints, cultural scripts, a growing training file, and the companion's appearance.
 
-This is separate from the earlier one-scenario demo in `../ai_empathy_demo`.
+This is separate from the earlier one-scenario demo in `../teach_your_ai`.
 
 ## Features
 

@@ -1,0 +1,12 @@
+[
+  {"id": "r-seat", "skill": "perspective", "situation": "On the bus, a classmate puts their bag on the empty seat next to them just as you get on."},
+  {"id": "r-gift", "skill": "feelings", "situation": "Your cousin opens the present you chose, says \"thanks\", and puts it down straight away."},
+  {"id": "r-team", "skill": "mending", "situation": "Two captains are picking teams. One player is always picked last and has started saying they don't like the game."},
+  {"id": "r-door", "skill": "asking", "situation": "Your older sister comes home, goes to her room, and shuts the door harder than usual."},
+  {"id": "r-shoes", "skill": "culture", "situation": "A friend visits your home for the first time and keeps their shoes on. In your family, shoes come off at the door."},
+  {"id": "r-typing", "skill": "perspective", "situation": "You send a friend a long message. You see \"typing…\" appear and disappear three times. No reply comes."},
+  {"id": "r-joke", "skill": "feelings", "situation": "Everyone laughs at a joke in the group chat except one person, who sends a single full stop."},
+  {"id": "r-sorry", "skill": "mending", "situation": "A friend who was unkind to you last week sits next to you at lunch and offers you half their orange."},
+  {"id": "r-help", "skill": "asking", "situation": "A classmate is struggling to carry a model for the science fair. When someone reaches to help, they say, \"I've got it.\""},
+  {"id": "r-name", "skill": "culture", "situation": "A new student corrects the teacher on how to say their name for the third time. A classmate whispers that they're being difficult."}
+]

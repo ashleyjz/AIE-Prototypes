@@ -1,0 +1,58 @@
+[
+  {
+    "id": "j-notice",
+    "prompt": "Think of a time this week when someone reacted differently than you expected. What else might have been going on for them?"
+  },
+  {
+    "id": "j-quiet",
+    "prompt": "When do you go quiet around other people? What usually helps you feel safe enough to speak again?"
+  },
+  {
+    "id": "j-assume",
+    "prompt": "Describe a moment when you assumed you knew what someone meant. Looking back, what other reading is possible?"
+  },
+  {
+    "id": "j-include",
+    "prompt": "Who in your life is easy to leave out of a plan without noticing? What would including them look like this week?"
+  },
+  {
+    "id": "j-family",
+    "prompt": "What's one way your family handles disagreement or hurt that might confuse someone from a different home?"
+  },
+  {
+    "id": "j-boundary",
+    "prompt": "When has someone asked for space, and how did you respond? What would you try next time?"
+  },
+  {
+    "id": "j-repair",
+    "prompt": "Think of a small rupture with a friend. What would a good repair sound like, without making it about winning?"
+  },
+  {
+    "id": "j-pride",
+    "prompt": "When did you feel proud of how you treated someone recently? What did you do that mattered?"
+  },
+  {
+    "id": "j-misread",
+    "prompt": "Have you ever been misread by someone else? What did you wish they had asked before deciding what you meant?"
+  },
+  {
+    "id": "j-culture",
+    "prompt": "Name a social rule that feels obvious to you but might not be obvious to a new classmate. How did you learn it?"
+  },
+  {
+    "id": "j-help",
+    "prompt": "When is offering help kind, and when might it feel like pressure? Use a real situation if you can."
+  },
+  {
+    "id": "j-laugh",
+    "prompt": "Recall a joke or comment that landed badly. What was funny to some people, and what might have hurt someone else?"
+  },
+  {
+    "id": "j-online",
+    "prompt": "How do you read tone in messages when there is no face or voice? What do you check before reacting?"
+  },
+  {
+    "id": "j-new",
+    "prompt": "Imagine joining a group where everyone already knows each other. What would make you feel welcome on day one?"
+  }
+]

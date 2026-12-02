@@ -1,0 +1,296 @@
+[
+  {
+    "id": "saturday",
+    "title": "The Saturday plan",
+    "theme": "Misunderstanding",
+    "skill": "perspective",
+    "blurb": "Your friends went to the arcade without you. Nobody said a word.",
+    "cast": ["Nico", "Aya"],
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": [
+          "Monday morning. You open the group chat and scroll up.",
+          "Photos from Saturday: Nico and Aya at the arcade, holding a strip of prize tickets. Nobody told you they were going."
+        ],
+        "choices": [
+          {"id": "dry", "label": "Message Nico: \"Fun weekend?\"", "next": "dry"},
+          {"id": "quiet", "label": "Say nothing and act normal at school", "next": "quiet"},
+          {"id": "ask", "label": "Message Aya privately and ask what happened", "next": "ask"}
+        ]
+      },
+      "dry": {
+        "text": [
+          "Nico replies with a thumbs-up. Then nothing.",
+          "At lunch he sits at the far end of the table and talks to someone else."
+        ],
+        "choices": [
+          {"id": "straight", "label": "Tell him: \"I felt left out on Saturday.\"", "next": "straight"},
+          {"id": "joke", "label": "Make a joke about it in front of everyone", "next": "joke"}
+        ]
+      },
+      "quiet": {
+        "text": [
+          "You act normal. It takes effort.",
+          "Aya keeps glancing at you in class. At break she says, \"You're being weird. Did I do something?\""
+        ],
+        "choices": [
+          {"id": "fine", "label": "\"No. I'm fine.\"", "next": "end_fine"},
+          {"id": "photos", "label": "\"I saw the arcade photos.\"", "next": "ask"}
+        ]
+      },
+      "ask": {
+        "text": [
+          "Aya answers fast. \"Oh no. Nico's mum had two free passes. It was really last minute.\"",
+          "A second message: \"I wanted to tell you. I didn't know how.\""
+        ],
+        "choices": [
+          {"id": "stung", "label": "\"Thanks for telling me. It still stung a bit.\"", "next": "end_open"},
+          {"id": "should", "label": "\"You should have told me.\"", "next": "pushback"}
+        ]
+      },
+      "straight": {
+        "text": [
+          "Nico goes red. \"It was two free passes. I thought you'd be annoyed whichever way, so I just said nothing.\"",
+          "He picks at his sandwich. \"That was a bad plan.\""
+        ],
+        "choices": [
+          {"id": "next", "label": "\"Next time, just tell me.\"", "next": "end_open"},
+          {"id": "whatever", "label": "\"Whatever. It's fine.\"", "next": "end_fine"}
+        ]
+      },
+      "joke": {
+        "text": [
+          "\"Guess I'm not arcade material,\" you say. People laugh.",
+          "Nico laughs too. He doesn't look at you for the rest of lunch."
+        ],
+        "choices": [
+          {"id": "after", "label": "Find him afterwards: \"That joke was me being hurt.\"", "next": "straight"},
+          {"id": "leave", "label": "Leave it there", "next": "end_air"}
+        ]
+      },
+      "pushback": {
+        "text": [
+          "Aya takes a while to reply. \"I know. I was scared you'd be upset, and now you are.\"",
+          "She doesn't write anything else that night."
+        ],
+        "choices": [
+          {"id": "stay", "label": "Send: \"I'm upset. I'm also not going anywhere.\"", "next": "end_open"},
+          {"id": "tomorrow", "label": "Leave it until tomorrow", "next": "end_air"}
+        ]
+      },
+      "end_open": {
+        "ending": "Out in the open",
+        "text": [
+          "Nothing about Saturday changes.",
+          "On Friday, Nico asks what you're doing this weekend. He asks before he has made any plans."
+        ]
+      },
+      "end_fine": {
+        "ending": "Fine",
+        "text": [
+          "You said it was fine, so that is where it stays.",
+          "The chat goes back to normal, mostly. You notice you check it a little less."
+        ]
+      },
+      "end_air": {
+        "ending": "Still in the air",
+        "text": [
+          "Nobody brings it up again.",
+          "You're not sure whether it's over or just quiet."
+        ]
+      }
+    }
+  },
+  {
+    "id": "slides",
+    "title": "The slides",
+    "theme": "Conflict",
+    "skill": "mending",
+    "blurb": "The night before your presentation, your partner rewrote your half.",
+    "cast": ["Mika"],
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": [
+          "You and Mika present tomorrow. You open the shared slides to practise.",
+          "Your whole section has been rewritten. Your diagrams are gone."
+        ],
+        "choices": [
+          {"id": "revert", "label": "Change it all back", "next": "revert"},
+          {"id": "why", "label": "Message Mika: \"Why did you change my part?\"", "next": "why"},
+          {"id": "leave", "label": "Leave it. Maybe hers is better.", "next": "leave"}
+        ]
+      },
+      "revert": {
+        "text": [
+          "You restore your version. An hour later it has changed again.",
+          "There's a comment from Mika: \"Please stop. We don't have time for this.\""
+        ],
+        "choices": [
+          {"id": "call", "label": "Call her", "next": "call"},
+          {"id": "mine", "label": "Comment back: \"It's my section.\"", "next": "war"}
+        ]
+      },
+      "why": {
+        "text": [
+          "Mika replies: \"Last year a group lost marks for crowded slides. I panicked and fixed it at midnight.\"",
+          "Then: \"I should have asked you first.\""
+        ],
+        "choices": [
+          {"id": "one", "label": "\"Okay. Can we put one diagram back?\"", "next": "end_shared"},
+          {"id": "deleted", "label": "\"You still deleted my work.\"", "next": "call"}
+        ]
+      },
+      "leave": {
+        "text": [
+          "You present Mika's version. It goes fine.",
+          "Afterwards she says, \"You were really quiet up there. Are you okay with how it went?\""
+        ],
+        "choices": [
+          {"id": "honest", "label": "\"Honestly, I wish you'd asked first.\"", "next": "end_late"},
+          {"id": "good", "label": "\"Yeah, all good.\"", "next": "end_swallowed"}
+        ]
+      },
+      "call": {
+        "text": [
+          "Mika sounds tired. \"I thought I was helping. You thought I was taking over.\"",
+          "\"Can we each say what we need for tomorrow?\""
+        ],
+        "choices": [
+          {"id": "need", "label": "\"I need my diagram in. What do you need?\"", "next": "end_shared"},
+          {"id": "hands", "label": "\"I need you to not touch my part.\"", "next": "end_split"}
+        ]
+      },
+      "war": {
+        "text": [
+          "The comments pile up. By ten o'clock you each have your own copy of the file."
+        ],
+        "choices": [
+          {"id": "halves", "label": "Suggest you each present your own half", "next": "end_split"},
+          {"id": "call", "label": "Call her", "next": "call"}
+        ]
+      },
+      "end_shared": {
+        "ending": "One deck",
+        "text": [
+          "The final slides have less text, and one of your diagrams.",
+          "Neither of you got everything you wanted."
+        ]
+      },
+      "end_split": {
+        "ending": "Two halves",
+        "text": [
+          "You each present your own half. It works.",
+          "You don't look at each other much while it's happening."
+        ]
+      },
+      "end_late": {
+        "ending": "After the fact",
+        "text": [
+          "Mika nods slowly. \"I didn't know it mattered that much. I'll ask next time.\"",
+          "This presentation is over. The next project isn't."
+        ]
+      },
+      "end_swallowed": {
+        "ending": "All good",
+        "text": [
+          "Mika smiles, relieved.",
+          "On the way home you go over what you would have said."
+        ]
+      }
+    }
+  },
+  {
+    "id": "dinner",
+    "title": "Dinner at Noor's",
+    "theme": "Different ways",
+    "skill": "culture",
+    "blurb": "You said \"no, thank you\". Noor's grandmother offered again.",
+    "cast": ["Noor", "Noor's grandmother"],
+    "start": "start",
+    "nodes": {
+      "start": {
+        "text": [
+          "It's your first dinner at Noor's house. Her grandmother puts a second helping on your plate. You're full.",
+          "\"No, thank you,\" you say. She looks at Noor, then offers again."
+        ],
+        "choices": [
+          {"id": "firm", "label": "Say no again, more firmly", "next": "firm"},
+          {"id": "eat", "label": "Eat it anyway", "next": "eat"},
+          {"id": "whisper", "label": "Whisper to Noor: \"What should I do?\"", "next": "whisper"}
+        ]
+      },
+      "firm": {
+        "text": [
+          "\"No, really. I can't.\"",
+          "The table goes quiet for a second. Noor's grandmother carries the dish back to the kitchen without a word."
+        ],
+        "choices": [
+          {"id": "later", "label": "Ask Noor later whether you upset her", "next": "explain"},
+          {"id": "nothing", "label": "Say nothing. You were polite.", "next": "end_unsure"}
+        ]
+      },
+      "eat": {
+        "text": [
+          "You finish it. Her grandmother beams, and reaches for the serving spoon a third time."
+        ],
+        "choices": [
+          {"id": "hand", "label": "Cover your plate with your hand and smile", "next": "hand"},
+          {"id": "whisper", "label": "Whisper to Noor: \"Help.\"", "next": "whisper"}
+        ]
+      },
+      "whisper": {
+        "text": [
+          "Noor grins. \"In my family you say no the first time to be polite, and she offers again to be polite.\"",
+          "\"If you mean it, tell her it was delicious and you're full.\""
+        ],
+        "choices": [
+          {"id": "try", "label": "Try it: \"It was delicious. I'm so full.\"", "next": "end_learned"},
+          {"id": "mine", "label": "Tell Noor: \"At my house, no just means no.\"", "next": "end_exchange"}
+        ]
+      },
+      "explain": {
+        "text": [
+          "Noor laughs, not unkindly. \"She thought you didn't like the food. Here the first no doesn't count. It's manners.\"",
+          "She thinks for a second. \"Is it different at yours?\""
+        ],
+        "choices": [
+          {"id": "different", "label": "\"Yeah. At mine, the first no is the real one.\"", "next": "end_exchange"},
+          {"id": "tell", "label": "\"I'll tell her I liked it.\"", "next": "end_learned"}
+        ]
+      },
+      "hand": {
+        "text": [
+          "She laughs and says something to Noor.",
+          "\"She says you have a good appetite and funny manners,\" Noor reports, \"and she likes you.\""
+        ],
+        "choices": [
+          {"id": "ask", "label": "Ask Noor what you should have done", "next": "explain"},
+          {"id": "laugh", "label": "Laugh along and leave it", "next": "end_unsure"}
+        ]
+      },
+      "end_learned": {
+        "ending": "A new way to say it",
+        "text": [
+          "Her grandmother pats your hand and stops offering.",
+          "You know how \"no\" works at this table now. You don't know yet how it works at anyone else's."
+        ]
+      },
+      "end_exchange": {
+        "ending": "Two houses",
+        "text": [
+          "Noor passes it on. Her grandmother raises her eyebrows and says something that makes Noor laugh.",
+          "\"She says your family sounds very efficient.\" Next time, she asks you once."
+        ]
+      },
+      "end_unsure": {
+        "ending": "Not sure",
+        "text": [
+          "The evening carries on.",
+          "You're still not sure what that moment meant, and nobody tells you."
+        ]
+      }
+    }
+  }
+]

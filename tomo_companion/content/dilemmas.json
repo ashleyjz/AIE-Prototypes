@@ -1,0 +1,74 @@
+[
+  {
+    "id": "quiet-reply",
+    "title": "Three days of silence",
+    "skill": "perspective",
+    "theme": "Friendship",
+    "situation": "Maya hasn't replied to her friend Alex's messages for three days. Alex is starting to think Maya is angry.",
+    "firstTake": "Maya hasn't replied, so I think she is angry with Alex. Should I tell Alex that?",
+    "apply": {
+      "title": "Jordan in the hallway",
+      "situation": "Jordan walked past their classmate Sam without saying hello. Sam thinks Jordan is ignoring them on purpose."
+    }
+  },
+  {
+    "id": "space",
+    "title": "\"I need some space\"",
+    "skill": "asking",
+    "theme": "Friendship",
+    "situation": "Rin told their friend Kai, \"I'm overwhelmed. I need some space.\" Kai wants to help and is about to send a fifth message asking what's wrong.",
+    "firstTake": "Kai cares about Rin, so I think Kai should keep messaging until Rin answers. Is that how I should help a friend?",
+    "apply": {
+      "title": "Luca on the bench",
+      "situation": "After losing a match, Luca went quiet and sat alone on the bench. His teammate Dev wants to cheer him up."
+    }
+  },
+  {
+    "id": "left-out",
+    "title": "The last one without a partner",
+    "skill": "mending",
+    "theme": "Belonging",
+    "situation": "Tomas joined the class last week. For the group project everyone picked partners quickly, and Tomas ended up alone.",
+    "firstTake": "People pick the friends they already know. I think that's normal, so nothing needs to happen. Is that right?",
+    "apply": {
+      "title": "Wen with a lunch tray",
+      "situation": "Priya's lunch table is nearly full. Wen, a student from another class, is standing nearby with a tray, looking around."
+    }
+  },
+  {
+    "id": "laugh",
+    "title": "A laugh at the back",
+    "skill": "feelings",
+    "theme": "Misunderstanding",
+    "situation": "During Ines's presentation, someone at the back laughed. Ines stopped talking and looked down at her notes.",
+    "firstTake": "Someone laughed, so they were making fun of Ines. Should I help Ines find out who it was?",
+    "apply": {
+      "title": "Theo's test",
+      "situation": "Theo got a test back, glanced at it, and pushed it into his bag without a word. His friend Bea thinks Theo is showing off that it was easy."
+    }
+  },
+  {
+    "id": "family-way",
+    "title": "Quiet at the dinner table",
+    "skill": "culture",
+    "theme": "Different ways",
+    "situation": "At dinner, Sora disagreed with something her dad said, but she stayed quiet. Her friend Eli was visiting and was surprised. At Eli's house, people argue at the table all the time.",
+    "firstTake": "Sora didn't say anything, so I think she agrees with her dad. That's what quiet means, isn't it?",
+    "apply": {
+      "title": "Karim and the coach",
+      "situation": "Karim looks at the floor while the coach is correcting him. Another player says Karim isn't listening."
+    }
+  },
+  {
+    "id": "sorry",
+    "title": "Acting like nothing happened",
+    "skill": "mending",
+    "theme": "Conflict",
+    "situation": "Lena snapped at her friend Omar during a game. The next day Lena is acting like nothing happened. Omar is still hurt.",
+    "firstTake": "Lena is acting normal, so I think the problem is over. Should Omar just forget about it?",
+    "apply": {
+      "title": "A snack on the desk",
+      "situation": "Zuri and Hal stopped talking after an argument about a borrowed jacket. This morning Zuri left a snack on Hal's desk, without a note."
+    }
+  }
+]

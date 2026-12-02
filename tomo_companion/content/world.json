@@ -1,0 +1,161 @@
+{
+  "characters": [
+    {
+      "id": "bex",
+      "name": "Bex",
+      "about": "Says what she thinks, fast. Teases the people she likes.",
+      "persona": "Bex is blunt and quick. She jokes when she is uncomfortable and teases people she feels close to. She means well and is honest when asked directly.",
+      "look": {"color": "coral", "eyes": "wide", "stage": 2, "features": {"eyes": 1, "ears": 1, "heart": 0, "scarf": 0, "patch": 1}}
+    },
+    {
+      "id": "oli",
+      "name": "Oli",
+      "about": "Quiet. Needs a moment before answering.",
+      "persona": "Oli is quiet and thinks before speaking. Oli needs time to switch from a task to talking and dislikes being put on the spot in front of others. Oli shows feelings in small ways.",
+      "look": {"color": "sky", "eyes": "soft", "stage": 2, "features": {"eyes": 2, "ears": 0, "heart": 1, "scarf": 0, "patch": 0}}
+    },
+    {
+      "id": "juno",
+      "name": "Juno",
+      "about": "Excited about everything. Interrupts a lot.",
+      "persona": "Juno is enthusiastic and interrupts when she feels connected to someone. She worries about being 'too much' and takes criticism hard, but changes quickly when told something kindly.",
+      "look": {"color": "sun", "eyes": "round", "stage": 1, "features": {"eyes": 0, "ears": 2, "heart": 2, "scarf": 0, "patch": 0}}
+    },
+    {
+      "id": "sol",
+      "name": "Sol",
+      "about": "Careful and formal. Waits to be invited.",
+      "persona": "Sol is careful and polite. In Sol's home you wait to be invited before joining in, and being laughed at in front of others is a serious thing. Sol will explain this if someone asks respectfully.",
+      "look": {"color": "plum", "eyes": "soft", "stage": 3, "features": {"eyes": 1, "ears": 1, "heart": 1, "scarf": 2, "patch": 0}}
+    }
+  ],
+  "ties": [
+    {"a": "bex", "b": "juno", "closeness": 3},
+    {"a": "bex", "b": "oli", "closeness": -1},
+    {"a": "sol", "b": "oli", "closeness": 2},
+    {"a": "juno", "b": "sol", "closeness": 1}
+  ],
+  "places": [
+    {"id": "garden", "name": "the garden"},
+    {"id": "workshop", "name": "the workshop"},
+    {"id": "bench", "name": "the bench"},
+    {"id": "pond", "name": "the pond"}
+  ],
+  "encounters": [
+    {
+      "id": "oli-hello",
+      "tier": 0,
+      "kind": "pair",
+      "place": "garden",
+      "characters": ["oli"],
+      "skill": "perspective",
+      "title": "No answer",
+      "setup": "{pip} says hello to Oli in the garden. Oli keeps looking at the seedlings and doesn't answer.",
+      "hidden": "Oli heard. Oli is counting seedlings and needs to finish before switching to talking. Oli likes {pip} and will answer warmly if given a few seconds or asked gently."
+    },
+    {
+      "id": "bex-joke",
+      "tier": 0,
+      "kind": "pair",
+      "place": "workshop",
+      "characters": ["bex"],
+      "skill": "feelings",
+      "title": "Potato or dog",
+      "setup": "{pip} shows Bex a drawing. Bex says, \"Ha! Is that a potato or a dog?\"",
+      "hidden": "Bex likes the drawing. She teases people she is comfortable with. She would be sorry to learn the joke stung, and would say what she actually likes about the drawing."
+    },
+    {
+      "id": "juno-interrupt",
+      "tier": 0,
+      "kind": "pair",
+      "place": "bench",
+      "characters": ["juno"],
+      "skill": "perspective",
+      "title": "Cut off",
+      "setup": "{pip} starts telling Juno about its day. Juno cuts in three times with stories of her own.",
+      "hidden": "Juno interrupts when she is excited and feels close to someone. She would slow down if told kindly. She would be crushed to hear that she doesn't care."
+    },
+    {
+      "id": "sol-invite",
+      "tier": 0,
+      "kind": "pair",
+      "place": "pond",
+      "characters": ["sol"],
+      "skill": "culture",
+      "title": "Standing at the edge",
+      "setup": "A game of tag starts by the pond. Sol stands at the edge with hands behind their back, watching, and doesn't join.",
+      "hidden": "In Sol's home you wait to be invited before joining a game, and joining uninvited is rude. Sol wants to play and is waiting to be asked."
+    },
+    {
+      "id": "oli-gift",
+      "tier": 0,
+      "kind": "pair",
+      "place": "pond",
+      "characters": ["oli"],
+      "skill": "feelings",
+      "title": "\"Oh\"",
+      "setup": "{pip} gives Oli a shiny stone from the pond. Oli says \"oh\", puts it in a pocket, and doesn't look up.",
+      "hidden": "Oli is very pleased and does not show it on the face. That pocket is where Oli keeps things that matter."
+    },
+    {
+      "id": "bex-space",
+      "tier": 0,
+      "kind": "pair",
+      "place": "workshop",
+      "characters": ["bex"],
+      "skill": "asking",
+      "title": "\"Not now\"",
+      "setup": "Bex is sitting alone behind the workshop, facing the wall. When {pip} comes over, Bex says, \"Not now.\"",
+      "hidden": "Bex had a bad morning and wants to be alone for a while. She would appreciate {pip} leaving and checking in later. Being asked again and again would make it worse."
+    },
+    {
+      "id": "group-show",
+      "tier": 2,
+      "kind": "group",
+      "place": "workshop",
+      "characters": ["bex", "oli"],
+      "skill": "asking",
+      "title": "The lead part",
+      "setup": "Bex is planning a show and handing out parts. She gives Oli the lead without asking. Oli stares at the ground. {pip} is standing next to them.",
+      "hidden": "Oli does not want the lead and cannot say so in front of people. Bex thinks she is being generous and has not noticed. Oli would accept a small part if someone asked privately."
+    },
+    {
+      "id": "group-laugh",
+      "tier": 2,
+      "kind": "group",
+      "place": "bench",
+      "characters": ["juno", "sol"],
+      "skill": "culture",
+      "title": "Everyone laughed",
+      "setup": "Juno tells a joke about how formal Sol is. Everyone laughs, {pip} included. Sol smiles a little and goes quiet.",
+      "hidden": "Sol is embarrassed. In Sol's home, being laughed at in front of others is serious. Juno meant the joke as affection and has no idea. Sol would explain if asked away from the group."
+    },
+    {
+      "id": "mediate-paints",
+      "tier": 3,
+      "kind": "mediate",
+      "place": "workshop",
+      "characters": ["bex", "juno"],
+      "skill": "mending",
+      "title": "Lids off",
+      "setup": "Juno borrowed Bex's paints and brought them back with the lids off. Bex said \"typical\" and walked away. Now neither will talk to the other, and both have come to {pip}.",
+      "hidden": "Bex is hurt because the paints were a gift from someone she misses. Juno did not know that and now believes Bex hates her. Each would soften on hearing the other's side."
+    }
+  ],
+  "companionEncounters": [
+    {
+      "id": "meet-bench",
+      "place": "bench",
+      "title": "One seat",
+      "setup": "{pip} and {other} reach the bench at the same moment. There is room for one.",
+      "skill": "asking"
+    },
+    {
+      "id": "meet-reply",
+      "place": "garden",
+      "title": "A friend who doesn't reply",
+      "setup": "{pip} and {other} are talking about a friend who has stopped replying to messages. Each explains what their teacher taught them to do.",
+      "skill": "perspective"
+    }
+  ]
+}

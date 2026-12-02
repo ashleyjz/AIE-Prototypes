@@ -1,0 +1,56 @@
+[
+  {
+    "id": "seen-guessed",
+    "title": "Seen or guessed?",
+    "skill": "perspective",
+    "blurb": "Sort what actually happened from what someone decided it meant.",
+    "minutes": 2,
+    "mode": "sort",
+    "labels": {"seen": "We saw it", "guess": "It's a guess"},
+    "rounds": [
+      {
+        "situation": "Dara waved at Milo across the playground. Milo looked her way, then turned and walked off.",
+        "cards": [
+          {"text": "Milo turned and walked off.", "type": "seen"},
+          {"text": "Milo doesn't want to be friends any more.", "type": "guess", "note": "Nobody said this. It's one way to read what happened."},
+          {"text": "Dara waved.", "type": "seen"},
+          {"text": "Milo saw Dara wave.", "type": "guess", "note": "He looked her way. We don't know what he saw."}
+        ]
+      },
+      {
+        "situation": "In the group chat, Pia wrote \"k\" after Jo shared a long plan for the weekend.",
+        "cards": [
+          {"text": "Pia is annoyed with Jo.", "type": "guess", "note": "A short reply can mean many things."},
+          {"text": "Pia replied with one letter.", "type": "seen"},
+          {"text": "Jo's message was long.", "type": "seen"},
+          {"text": "Pia didn't read the plan.", "type": "guess", "note": "We can see the reply, not what she read."}
+        ]
+      },
+      {
+        "situation": "Sami handed back a borrowed book with a torn cover and said nothing about it.",
+        "cards": [
+          {"text": "The cover is torn.", "type": "seen"},
+          {"text": "Sami doesn't care about other people's things.", "type": "guess", "note": "This is about who Sami is, not what Sami did."},
+          {"text": "Sami said nothing about the tear.", "type": "seen"},
+          {"text": "Sami hoped nobody would notice.", "type": "guess", "note": "It could be that, or embarrassment, or Sami didn't notice either."}
+        ]
+      }
+    ],
+    "teachPrompt": "What should your companion remember about telling these apart?"
+  },
+  {
+    "id": "more-than-one",
+    "title": "More than one feeling",
+    "skill": "feelings",
+    "blurb": "Pick every feeling that could fit. There is no wrong pick.",
+    "minutes": 2,
+    "mode": "pick",
+    "feelings": ["proud", "nervous", "left out", "relieved", "embarrassed", "angry", "hopeful", "tired", "jealous", "glad"],
+    "rounds": [
+      {"situation": "Kit's best friend won the art prize. Kit entered too, and clapped the loudest."},
+      {"situation": "Remy's family is moving to a new city next month. Remy has been telling everyone how big the new house is."},
+      {"situation": "Ansel finally scored in a match. On the bench afterwards he sat with his head in his hands."}
+    ],
+    "teachPrompt": "What should your companion remember about feelings from this?"
+  }
+]
